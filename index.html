@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Vehicle App - Professional Fleet Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-card animate__animated animate__fadeIn">
+            <div class="auth-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                </div>
+                <h2 class="auth-title">Todo Vehicle App</h2>
+                <p class="auth-subtitle">Professional Vehicle Management Platform</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <h3 class="form-title"><i class="fas fa-sign-in-alt"></i> Welcome Back</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Gmail Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your Gmail address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <p class="auth-switch">New to Todo Vehicle App? <a href="#" id="show-signup">Create Account</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form" style="display: none;">
+                <h3 class="form-title"><i class="fas fa-user-plus"></i> Join Todo Vehicle App</h3>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupEmail"><i class="fas fa-envelope"></i> Gmail Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your Gmail address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-check-circle"></i> Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="dashboard-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-tasks"></i>
+                    <span>Todo Vehicle</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showAddVehicle()">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add Vehicle</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showVehicleInventory()">
+                            <i class="fas fa-table"></i>
+                            <span>Vehicle Inventory</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-email"></span>
+                </div>
+                <button class="btn btn-outline-light sidebar-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="content-section">
+                <div class="content-header">
+                    <h1 class="page-title"><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h1>
+                    <p class="page-subtitle">Monitor your vehicle fleet performance and recent activities</p>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-5">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalVehicles">0</h3>
+                                <p>Total Vehicles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalMileage">0</h3>
+                                <p>Total Mileage</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="avgYear">0</h3>
+                                <p>Average Year</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="activeVehicles">0</h3>
+                                <p>Active Vehicles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card activity-card">
+                            <div class="card-header">
+                                <h5 class="card-title"><i class="fas fa-clock"></i> Recent Vehicle Activity</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentActivity">
+                                    <p class="text-muted">No recent activity to display</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Vehicle Section -->
+            <div id="addVehicleSection" class="content-section" style="display: none;">
+                <div class="content-header">
+                    <h1 class="page-title"><i class="fas fa-plus-circle"></i> Add New Vehicle</h1>
+                    <p class="page-subtitle">Register a new vehicle to your management system</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="card form-card animate__animated animate__slideInUp">
+                            <div class="card-body">
+                                <form id="vehicleForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label for="make"><i class="fas fa-tag"></i> Vehicle Make *</label>
+                                                <select id="make" class="form-control" required>
+                                                    <option value="">Select Vehicle Make</option>
+                                                    <option value="Toyota">Toyota</option>
+                                                    <option value="Honda">Honda</option>
+                                                    <option value="Ford">Ford</option>
+                                                    <option value="BMW">BMW</option>
+                                                    <option value="Mercedes">Mercedes</option>
+                                                    <option value="Lexus">Lexus</option>
+                                                    <option value="Audi">Audi</option>
+                                                    <option value="Nissan">Nissan</option>
+                                                    <option value="Hyundai">Hyundai</option>
+                                                    <option value="Kia">Kia</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label for="model"><i class="fas fa-car"></i> Vehicle Model *</label>
+                                                <input type="text" id="model" class="form-control" placeholder="Enter vehicle model" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label for="year"><i class="fas fa-calendar"></i> Manufacturing Year *</label>
+                                                <input type="number" id="year" class="form-control" placeholder="Enter year (e.g., 2023)" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label for="mileage"><i class="fas fa-tachometer-alt"></i> Current Mileage</label>
+                                                <input type="number" id="mileage" class="form-control" placeholder="Enter current mileage">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-save"></i> Register Vehicle
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-lg" onclick="resetForm()">
+                                            <i class="fas fa-undo"></i> Reset Form
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Validation Messages -->
+                                <div class="validation-messages mt-5">
+                                    <h6 class="validation-title"><i class="fas fa-exclamation-triangle"></i> Validation Requirements</h6>
+                                    <ul class="validation-list">
+                                        <li><i class="fas fa-check-circle"></i> Manufacturing year must be greater than 1900</li>
+                                        <li><i class="fas fa-check-circle"></i> Current mileage must be between 5000 and 10000 (if provided)</li>
+                                        <li><i class="fas fa-check-circle"></i> Vehicle make, model, and year are required fields</li>
+                                    </ul>
+                                    <p class="validation-note">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Vehicle data will be securely stored and synchronized across all devices
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Inventory Section -->
+            <div id="vehicleInventorySection" class="content-section" style="display: none;">
+                <div class="content-header">
+                    <h1 class="page-title"><i class="fas fa-table"></i> Vehicle Inventory</h1>
+                    <p class="page-subtitle">Manage and monitor all vehicles in your fleet</p>
+                </div>
+
+                <div class="card table-card animate__animated animate__slideInUp">
+                    <div class="card-header">
+                        <h5 class="card-title"><i class="fas fa-table"></i> Vehicle Management</h5>
+                        <div class="table-actions">
+                            <button class="btn btn-sm btn-outline-primary" id="refreshBtn">
+                                <i class="fas fa-sync-alt"></i> Refresh Data
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" onclick="exportToCSV()">
+                                <i class="fas fa-download"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th><i class="fas fa-hashtag"></i> Vehicle ID</th>
+                                        <th><i class="fas fa-tag"></i> Make</th>
+                                        <th><i class="fas fa-car"></i> Model</th>
+                                        <th><i class="fas fa-calendar"></i> Year</th>
+                                        <th><i class="fas fa-tachometer-alt"></i> Mileage</th>
+                                        <th><i class="fas fa-cogs"></i> Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vehicleTableBody">
+                                    <!-- Sample data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Details Modal -->
+    <div class="modal fade" id="vehicleDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-car"></i> Vehicle Details
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="vehicle-details">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <label><i class="fas fa-hashtag"></i> Vehicle ID:</label>
+                                    <span id="detailId"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <label><i class="fas fa-tag"></i> Make:</label>
+                                    <span id="detailMake"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <label><i class="fas fa-car"></i> Model:</label>
+                                    <span id="detailModel"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <label><i class="fas fa-calendar"></i> Year:</label>
+                                    <span id="detailYear"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <label><i class="fas fa-tachometer-alt"></i> Mileage:</label>
+                                    <span id="detailMileage"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <label><i class="fas fa-clock"></i> Created:</label>
+                                    <span id="detailCreated"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vehicle-stats mt-4">
+                            <h6><i class="fas fa-chart-bar"></i> Vehicle Statistics</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <i class="fas fa-road"></i>
+                                        <span id="ageYears">0</span>
+                                        <small>Years Old</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <span id="avgMileage">0</span>
+                                        <small>Avg Mileage/Year</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-item">
+                                        <i class="fas fa-star"></i>
+                                        <span id="condition">Good</span>
+                                        <small>Condition</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                    <button type="button" class="btn btn-primary" id="editFromDetails">
+                        <i class="fas fa-edit"></i> Edit Vehicle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit"></i> Edit Vehicle
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
+                        <div class="form-group mb-3">
+                            <label for="editMake"><i class="fas fa-tag"></i> Make *</label>
+                            <select id="editMake" class="form-control" required>
+                                <option value="">Select Make</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Ford">Ford</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes">Mercedes</option>
+                                <option value="Lexus">Lexus</option>
+                                <option value="Audi">Audi</option>
+                                <option value="Nissan">Nissan</option>
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="Kia">Kia</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="editModel"><i class="fas fa-car"></i> Model *</label>
+                            <input type="text" id="editModel" class="form-control" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="editYear"><i class="fas fa-calendar"></i> Year *</label>
+                            <input type="number" id="editYear" class="form-control" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="editMileage"><i class="fas fa-tachometer-alt"></i> Current Mileage</label>
+                            <input type="number" id="editMileage" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveEdit">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
